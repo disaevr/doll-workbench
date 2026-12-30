@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6f8f5"/>
+      <stop offset="100%" stop-color="#e4ece5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg4)"/>
+  <circle cx="470" cy="145" r="105" fill="#d8c8b4" opacity="0.32"/>
+  <circle cx="120" cy="610" r="115" fill="#4f7f6b" opacity="0.14"/>
+  <rect x="28" y="28" width="544" height="744" rx="24" fill="none" stroke="#4f7f6b" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="300" cy="212" r="68" fill="#fdf1e6" stroke="#dec9b6" stroke-width="3"/>
+  <path d="M232 206 C236 138 364 138 368 206 C348 182 324 198 300 184 C276 198 252 182 232 206 Z" fill="#6e503d"/>
+  <circle cx="274" cy="224" r="6.5" fill="#3b2c25"/><circle cx="326" cy="224" r="6.5" fill="#3b2c25"/>
+  <path d="M232 288 L368 288 L384 446 L216 446 Z" fill="#d8c8b4"/>
+  <polygon points="270,288 330,288 300,378" fill="#faf7f2"/>
+  <path d="M286 318 L314 318 L300 334 Z" fill="#2f3e56"/>
+  <path d="M224 446 L376 446 L402 552 L198 552 Z" fill="#2f3e56"/>
+  <g stroke="#d8c8b4" stroke-opacity="0.35" stroke-width="2">
+    <line x1="252" y1="446" x2="236" y2="552"/><line x1="284" y1="446" x2="278" y2="552"/>
+    <line x1="316" y1="446" x2="322" y2="552"/><line x1="348" y1="446" x2="364" y2="552"/>
+    <line x1="214" y1="498" x2="386" y2="498"/><line x1="205" y1="530" x2="395" y2="530"/>
+  </g>
+  <rect x="414" y="492" width="44" height="36" rx="8" fill="#faf7f2" stroke="#8d6249" stroke-width="3"/>
+  <path d="M458 500 C470 500 470 520 458 520" fill="none" stroke="#8d6249" stroke-width="3"/>
+  <ellipse cx="436" cy="534" rx="34" ry="8" fill="#d8c8b4"/>
+  <text x="56" y="648" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="#4f7f6b" opacity="0.88">TREND MOODBOARD · OB11 / 1:12</text>
+  <text x="56" y="692" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#2f3e56">冬日学院午后 · 燕麦针织与咖啡造景</text>
+  <text x="56" y="728" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#5b6e65">40支细针织开衫 × 藏青格纹百褶裙 × 微缩食玩打卡</text>
+</svg>
