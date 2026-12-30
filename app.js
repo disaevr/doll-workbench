@@ -467,15 +467,15 @@ async function deleteLocalLook(id) {
   showToast('已从本机图库删除');
 }
 
-function renderNews() {
+function openNewsImageModal(newsId) {   const b = D.dailyBriefings[currentBriefingIdx] || D.dailyBriefings[0];   const n = (b.hotNews || []).find(x => x.id === newsId);   if (!n) return;   const cat = catMap[n.categoryId] || { name: '全品类', color: '#d96b52' };   openModal(`     <div class="modal-head">       <div>         <span class="cat-pill" style="background:${cat.color};margin-bottom:6px;display:inline-block;">${esc(cat.name)}</span>         <h3>${esc(n.title)}</h3>       </div>       <button class="close-btn" onclick="closeModal()">✕</button>     </div>     ${n.image ? `<img class="detail-hero-img" src="${esc(n.image)}" alt="${esc(n.title)}" />` : ''}     ${n.imageCaption ? `<div style="font-size:12px;color:var(--muted);text-align:center;">${esc(n.imageCaption)}</div>` : ''}     <p style="font-size:13.5px;color:var(--text-2);">${esc(n.summary)}</p>     <div class="angle-box"><strong>✨ 妆造 & 趋势看点：</strong>${esc(n.outfitAngle)}</div>     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">       <button class="btn" onclick="closeModal()">关闭</button>       ${n.xhsQuery ? `<button class="btn btn-primary" onclick="copyText('${esc(n.xhsQuery)}', '✅ 已复制小红书搜词：${esc(n.xhsQuery)}')">📕 复制去小红书看实拍</button>` : ''}     </div>   `); }  function renderNews() {
   const b = D.dailyBriefings[currentBriefingIdx] || D.dailyBriefings[0];
   document.getElementById('tickerHeadline').textContent = `${b.date}｜${b.headline}`;
 
   const news = (b.hotNews || []).filter(matchesSearch);
   document.getElementById('newsList').innerHTML = news.length ? news.map(n => {
     const cat = catMap[n.categoryId] || { name: '全品类', color: '#d96b52' };
-    return `
-      <article class="card">
+    const bodyHtml = `
+      <div class="news-body">
         <div class="card-top">
           <div style="display:flex;align-items:center;gap:7px;">
             <span class="cat-pill" style="background:${cat.color}">${esc(cat.name)}</span>
@@ -490,6 +490,11 @@ function renderNews() {
           <div class="tags">${(n.tags || []).map(t => `<span class="tag" onclick="jumpSearch('${esc(t)}')">#${esc(t)}</span>`).join('')}</div>
           ${n.xhsQuery ? `<button class="btn btn-xs btn-soft" onclick="copyText('${esc(n.xhsQuery)}', '✅ 已复制小红书搜词：${esc(n.xhsQuery)}')">📕 复制去小红书看图</button>` : ''}
         </div>
+      </div>
+    `;
+    return `
+      <article class="card">
+        ${n.image ? `<div class="news-card-inner"><div class="news-thumb-wrap" onclick="openNewsImageModal('${esc(n.id)}')" title="点击查看大图与详情"><img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy" /><span class="news-thumb-hint">🔍 看大图</span></div>${bodyHtml}</div>` : bodyHtml}
       </article>
     `;
   }).join('') : `<div class="empty-state">当前搜索下暂无资讯匹配</div>`;
