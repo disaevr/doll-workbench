@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf5eb"/>
+      <stop offset="100%" stop-color="#eddcc6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg2)"/>
+  <circle cx="130" cy="150" r="95" fill="#c89b54" opacity="0.18"/>
+  <circle cx="485" cy="610" r="125" fill="#9e2a2b" opacity="0.12"/>
+  <rect x="28" y="28" width="544" height="744" rx="24" fill="none" stroke="#6d4c3d" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M232 200 L218 106 C216 92 248 92 260 124 L274 184 Z" fill="#f2e7d5" stroke="#d5c0a0" stroke-width="4"/>
+  <path d="M368 200 L382 106 C384 92 352 92 340 124 L326 184 Z" fill="#f2e7d5" stroke="#d5c0a0" stroke-width="4"/>
+  <ellipse cx="300" cy="242" rx="92" ry="76" fill="#f2e7d5" stroke="#d5c0a0" stroke-width="4"/>
+  <ellipse cx="300" cy="258" rx="68" ry="52" fill="#fce8d8"/>
+  <circle cx="272" cy="254" r="18" fill="none" stroke="#2e2a27" stroke-width="3.5"/>
+  <circle cx="328" cy="254" r="18" fill="none" stroke="#2e2a27" stroke-width="3.5"/>
+  <line x1="290" y1="254" x2="310" y2="254" stroke="#2e2a27" stroke-width="3.5"/>
+  <circle cx="272" cy="254" r="5" fill="#2e2a27"/>
+  <circle cx="328" cy="254" r="5" fill="#2e2a27"/>
+  <path d="M268 282 Q300 298 332 282" fill="none" stroke="#6d4c3d" stroke-width="3" stroke-linecap="round"/>
+  <rect x="220" y="314" width="160" height="36" rx="18" fill="#9e2a2b"/>
+  <path d="M332 332 L364 430 L328 438 L308 344 Z" fill="#822021"/>
+  <rect x="218" y="346" width="164" height="196" rx="34" fill="#6d4c3d"/>
+  <g stroke="#c89b54" stroke-opacity="0.35" stroke-width="2">
+    <line x1="250" y1="348" x2="250" y2="540"/><line x1="286" y1="348" x2="286" y2="540"/>
+    <line x1="322" y1="348" x2="322" y2="540"/><line x1="358" y1="348" x2="358" y2="540"/>
+    <line x1="220" y1="394" x2="380" y2="394"/><line x1="220" y1="444" x2="380" y2="444"/>
+    <line x1="220" y1="494" x2="380" y2="494"/>
+  </g>
+  <circle cx="256" cy="396" r="8" fill="#d9ad5b"/>
+  <circle cx="344" cy="396" r="8" fill="#d9ad5b"/>
+  <line x1="426" y1="352" x2="404" y2="500" stroke="#a67c52" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="423" cy="370" r="14" fill="#b8252a"/><circle cx="418" cy="398" r="14" fill="#b8252a"/><circle cx="413" cy="426" r="14" fill="#b8252a"/>
+  <text x="56" y="648" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="#9e2a2b" opacity="0.78">TREND MOODBOARD · 17CM VINYL</text>
+  <text x="56" y="692" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#2e2a27">冬日猫耳街潮 · 搪胶娃包挂 OOTD</text>
+  <text x="56" y="728" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#6d4c3d">奶油粗绞花猫耳帽 × 勃艮第围巾 × 格纹毛呢背带裤</text>
+</svg>
