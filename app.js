@@ -387,10 +387,9 @@ function renderLooks() {
             <span class="cat-pill" style="background:${cat.color}">${esc(cat.short)}</span>
             <button class="fav-btn ${isFav ? 'on' : ''}" onclick="toggleFav('${esc(item.id)}', event)" title="收藏">${isFav ? '❤️' : '🤍'}</button>
           </div>
-          <span class="vis-tag ${vis === 'public' ? 'pub' : ''}">${vis === 'public' ? '可公开' : '仅自用'}</span>
         </div>
         <div class="look-body">
-          <div class="palette-row">${swatches}</div>
+          <div class="palette-row">${swatches}<span class="vis-tag ${vis === 'public' ? 'pub' : ''}">${vis === 'public' ? '可公开' : '仅自用'}</span></div>
           <div class="look-title">${esc(item.title)}</div>
           <div class="look-meta">
             <span class="style-chip">${esc(item.style || '穿搭')}</span>
@@ -887,6 +886,7 @@ function openModal(html) {
 function closeModal() {
   document.getElementById('modalMask').classList.add('hidden');
   document.body.style.overflow = '';
+  if (window.location.hash === '#add') history.replaceState(null, '', window.location.pathname + window.location.search);
 }
 
 async function init() {
@@ -926,6 +926,7 @@ async function init() {
   renderWiki();
   renderRadar();
 
+  window.addEventListener('hashchange', () => { if (window.location.hash === '#add') openAddLookModal(); });
   if (window.location.hash === '#add') {
     openAddLookModal();
   }
