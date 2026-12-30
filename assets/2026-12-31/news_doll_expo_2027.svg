@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="expobg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f2fa"/>
+      <stop offset="50%" stop-color="#fbf7f1"/>
+      <stop offset="100%" stop-color="#f3e6db"/>
+    </linearGradient>
+    <linearGradient id="ticket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#746496"/>
+      <stop offset="100%" stop-color="#584978"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#expobg)"/>
+  <circle cx="690" cy="85" r="110" fill="#d96b52" opacity="0.12"/>
+  <circle cx="110" cy="380" r="120" fill="#746496" opacity="0.12"/>
+  <rect x="24" y="24" width="752" height="402" rx="22" fill="none" stroke="#746496" stroke-opacity="0.2" stroke-width="2"/>
+  <rect x="56" y="56" width="168" height="30" rx="15" fill="#746496"/>
+  <text x="140" y="76" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">2027 娃展巡展日历</text>
+  <text x="56" y="142" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#2c2420">DP · DTP · MDP</text>
+  <text x="56" y="184" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#5c4e46">2027 开年娃展排期 &amp; 摊宣窗口</text>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="56" y="218" width="380" height="48" rx="12" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="74" y="247" font-size="14" font-weight="800" fill="#d96b52">02/28</text>
+    <text x="136" y="247" font-size="14" font-weight="700" fill="#2c2420">广州 GZDP 开年首展 · 1月摊宣爆发</text>
+    <rect x="56" y="278" width="380" height="48" rx="12" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="74" y="307" font-size="14" font-weight="800" fill="#746496">03/07</text>
+    <text x="136" y="307" font-size="14" font-weight="700" fill="#2c2420">上海 DTP 娃展 · 春季手作新品首发</text>
+    <rect x="56" y="338" width="380" height="48" rx="12" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="74" y="367" font-size="14" font-weight="800" fill="#4f7f6b">03/13</text>
+    <text x="136" y="367" font-size="14" font-weight="700" fill="#2c2420">台北 MDP30 · 北京场设 Large BJD 专场</text>
+  </g>
+  <g transform="translate(474, 82) rotate(4)">
+    <rect width="252" height="278" rx="20" fill="url(#ticket)"/>
+    <circle cx="0" cy="186" r="14" fill="#f5ede4"/>
+    <circle cx="252" cy="186" r="14" fill="#f5ede4"/>
+    <line x1="22" y1="186" x2="230" y2="186" stroke="#ffffff" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="2"/>
+    <text x="26" y="46" font-family="Georgia, serif" font-size="13" letter-spacing="3" fill="#e8dcf8">SPRING 2027</text>
+    <text x="26" y="88" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" fill="#ffffff">娃圈摊宣雷达</text>
+    <text x="26" y="122" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#e8dcf8">覆盖：广州 / 上海 / 北京</text>
+    <text x="26" y="144" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#e8dcf8">成都 / 武汉 / 郑州 / 台北</text>
+    <text x="26" y="226" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#f7d794">★ 1月重点盯手作店摊宣图透</text>
+    <text x="26" y="250" font-family="Georgia, serif" font-size="12" fill="#e8dcf8" opacity="0.8">DOLL WORKBENCH · EXPO PASS</text>
+  </g>
+</svg>
