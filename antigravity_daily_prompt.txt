@@ -15,7 +15,7 @@
    - 新建 `daily_radar/YYYY-MM-DD.md` 留档完整文字版日报。
    - 更新 `data.js`：
      - 更新 `meta.lastUpdated` 为当前北京时间；
-     - 在 `dailyBriefings` 开头插入今日日报（5–6 条 `hotNews` + 3–4 条未来 30 天 `upcomingNodes`），只保留最近 14 天以保持文件轻量；
+     - 在 `dailyBriefings` 开头插入今日日报（5–6 条 `hotNews` + 3–4 条未来 30 天 `upcomingNodes`），只保留最近 14 天以保持文件轻量，**每条 hotNews 尽量配 image（相对路径 ./assets/YYYY-MM-DD/...，可复用当日生成的趋势图或下载无防盗链公开配图/生成信息海报 SVG）与 imageCaption**，做到热点图文并茂；
      - 每 2–3 天可在 `knowledgeBase` 追加 1 条高含金量、不重复的娃衣长青百科（尺码混穿、面辅料、防染色、洗护、娃妆/眼珠/假发技巧）。
 5. **绝对保护红线（严禁触碰）**：
    - **绝对不要删除、清空或覆盖 `user_looks.json` 以及 `assets/user/` 目录下的任何文件**（那是主人在 iPhone 上从小红书/Ins/X 收集并直传云端的珍贵美图）。
