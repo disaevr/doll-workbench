@@ -128,6 +128,8 @@ window.DOLL_WORKBENCH_DATA = {
       "hotNews": [
         {
           "id": "news-20261231-1",
+          "image": "./assets/2026-12-31/look_vinyl_winter.svg",
+          "imageCaption": "17cm 搪胶毛绒冬季猫耳针织与包挂 OOTD 趋势示意",
           "title": "POP MART 纽约第五大道 & 首尔江南旗舰店开业，冬季猫耳与雪夜娃衣礼盒成包挂焦点",
           "categoryId": "vinyl",
           "heat": 5,
@@ -140,6 +142,8 @@ window.DOLL_WORKBENCH_DATA = {
         },
         {
           "id": "news-20261231-2",
+          "image": "./assets/2026-12-31/news_doll_expo_2027.svg",
+          "imageCaption": "2027 开年 DP / DTP / MDP 娃展排期与摊宣窗口速览",
           "title": "2027 全年 DP / DTP 娃展官宣连报，2 月底广州 GZDP & 3 月上海 DTP 启动开年摊宣前奏",
           "categoryId": "bjd",
           "heat": 5,
@@ -152,6 +156,8 @@ window.DOLL_WORKBENCH_DATA = {
         },
         {
           "id": "news-20261231-3",
+          "image": "./assets/2026-12-31/look_cotton_newyear.svg",
+          "imageCaption": "20cm 棉花娃勃艮第暗红宋锦兔毛拜年斗篷趋势示意",
           "title": "棉花娃 2026–2027 拜年服趋势：低饱和勃艮第红、宋锦拼兔毛与“防染色打底衬”成刚需",
           "categoryId": "cotton",
           "heat": 5,
@@ -164,6 +170,8 @@ window.DOLL_WORKBENCH_DATA = {
         },
         {
           "id": "news-20261231-4",
+          "image": "./assets/2026-12-31/look_ob11_cafe.svg",
+          "imageCaption": "OB11 / GSC 粘土娃日系冬装学院针织与微缩咖啡馆造景",
           "title": "GSC 粘土娃 12 月底–1 月集中出货：《孤独摇滚》冬装校服 & 爱丽丝镜中奇遇异色套",
           "categoryId": "ob11",
           "heat": 4,
@@ -176,6 +184,8 @@ window.DOLL_WORKBENCH_DATA = {
         },
         {
           "id": "news-20261231-5",
+          "image": "./assets/2026-12-31/look_bjd_oldmoney.svg",
+          "imageCaption": "4分 BJD 焦糖双面呢老钱风大衣与蕾丝叠穿趋势示意",
           "title": "BJD 私养圈风向：“缩小版成人老钱风高定” + 高通透琉璃/星空流沙眼珠霸屏",
           "categoryId": "bjd",
           "heat": 4,
