@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f3ec"/>
+      <stop offset="100%" stop-color="#e7ded1"/>
+    </linearGradient>
+    <linearGradient id="coat3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c39563"/>
+      <stop offset="100%" stop-color="#9e7144"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg3)"/>
+  <circle cx="460" cy="175" r="120" fill="#b88a5a" opacity="0.16"/>
+  <rect x="28" y="28" width="544" height="744" rx="24" fill="none" stroke="#5e4333" stroke-opacity="0.18" stroke-width="2"/>
+  <ellipse cx="308" cy="156" rx="82" ry="34" transform="rotate(-10 308 156)" fill="#5e4333"/>
+  <circle cx="312" cy="122" r="6" fill="#5e4333"/>
+  <ellipse cx="300" cy="214" rx="46" ry="54" fill="#faefe6" stroke="#dec8b8" stroke-width="2.5"/>
+  <path d="M254 202 C260 156 340 156 346 202 C354 242 362 292 350 326 L336 280 C334 224 266 224 264 280 L250 326 C238 292 246 242 254 202 Z" fill="#4f3b31"/>
+  <circle cx="282" cy="216" r="5" fill="#6b5d53"/><circle cx="318" cy="216" r="5" fill="#6b5d53"/>
+  <path d="M224 300 L282 284 L300 324 L318 284 L376 300 L404 574 L196 574 Z" fill="url(#coat3)"/>
+  <polygon points="274,288 326,288 300,368" fill="#faf6ee"/>
+  <polygon points="274,288 300,368 250,362" fill="#b48352"/>
+  <polygon points="326,288 300,368 350,362" fill="#b48352"/>
+  <g fill="#4a3426">
+    <circle cx="272" cy="404" r="6"/><circle cx="328" cy="404" r="6"/>
+    <circle cx="270" cy="454" r="6"/><circle cx="330" cy="454" r="6"/>
+    <circle cx="268" cy="504" r="6"/><circle cx="332" cy="504" r="6"/>
+  </g>
+  <rect x="372" y="458" width="66" height="54" rx="10" fill="#5e4333"/>
+  <path d="M372 476 L438 476 L405 494 Z" fill="#7a5743"/>
+  <circle cx="405" cy="492" r="4" fill="#e0c088"/>
+  <text x="56" y="648" font-family="Georgia, serif" font-size="18" letter-spacing="4" fill="#746496" opacity="0.85">TREND MOODBOARD · 1/4 BJD COUTURE</text>
+  <text x="56" y="692" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#3a312c">高定老钱风 · 焦糖双面呢大衣</text>
+  <text x="56" y="728" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#6b584c">精纺双面羊毛呢 × 微缩蕾丝翻领 × 复古小皮包与琉璃眼</text>
+</svg>
