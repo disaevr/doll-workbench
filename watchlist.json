@@ -1,0 +1,67 @@
+{
+  "workbench_name": "娃衣灵感雷达 · 全品类妆造与资讯工作台",
+  "owner_platforms": ["小红书", "Instagram", "X", "BOOTH", "Pinterest"],
+  "schedule_time": "每天 08:00（Asia/Shanghai）",
+  "doll_categories": [
+    {
+      "id": "cotton",
+      "name": "棉花娃",
+      "sizes": ["10cm 正常/海星体", "15cm 普体/小V体", "20cm 正常体/胖胖体/长腿体", "40cm 坐姿大娃"],
+      "color": "#e07a5f",
+      "focus": "软萌日常、新中式拜年服、动物斗篷、痛包挂娃、扎发与腮红妆造"
+    },
+    {
+      "id": "vinyl",
+      "name": "潮玩搪胶娃",
+      "sizes": ["17cm Labubu 站/坐姿", "Crybaby / Dimoo 搪胶挂件", "Zimomo 大娃", "其他盲盒搪胶毛绒"],
+      "color": "#d48c46",
+      "focus": "专体针织毛衣、趣味财神/节日反差萌、包挂 OOTD、迷你墨镜/相机/食玩配件"
+    },
+    {
+      "id": "ob11",
+      "name": "OB11 / 粘土娃",
+      "sizes": ["OB11 标准/增高体", "GSC 粘土娃", "YMY 1/12 素体", "P9 / 阿巳小六分"],
+      "color": "#5f8d78",
+      "focus": "日系学院、森林系手作、BOOTH 热门微缩时装、食玩微缩造景与便携出游穿搭"
+    },
+    {
+      "id": "bjd",
+      "name": "BJD 球体关节娃",
+      "sizes": ["8分 / 12分", "6分 (约26-30cm)", "4分 (约40-45cm)", "3分 / 75叔 (60cm+)"],
+      "color": "#7b6d9e",
+      "focus": "高定老钱风、重工汉服/哥特/洛丽塔、独立妆师妆面趋势、琉璃/流沙眼珠与假发配色"
+    }
+  ],
+  "watch_targets": {
+    "brands_and_studios": [
+      "POP MART 泡泡玛特 (THE MONSTERS / Labubu / Skullpanda / Crybaby)",
+      "Good Smile Company (Nendoroid Doll 粘土娃)",
+      "VOLKS Super Dollfie / Dollfie Dream",
+      "BOOTH 日本手作娃衣热榜",
+      "DollyParadise (DP) / DollTeaParty (DTP) / MDP 娃展"
+    ],
+    "style_keywords": [
+      "新中式宋锦拜年服", "老钱风羊毛呢大衣", "日系学院针织", "森林系蕾丝手作",
+      "亚文化暗黑甜酷", "毛绒动物斗篷", "包挂 OOTD 配件", "清冷感/晒伤/雀斑娃妆"
+    ],
+    "hotspot_triggers": [
+      "热门潮玩/娃社发布新素体、新系列或限量娃衣套装",
+      "国内及日韩台主流娃展官宣排期、摊宣高峰与新品预览",
+      "换季与大节日（元旦/春节/情人节/樱花季/万圣节/圣诞）前 14 天妆造窗口",
+      "小红书 / Ins / X 爆火的新穿搭公式、新配件玩法或新配色趋势",
+      "面辅料工艺、深色防染色、不同娃体尺码混穿实测等高价值干货"
+    ]
+  },
+  "audience_readiness": {
+    "default_private_for_clipped_photos": true,
+    "public_sections": ["每日娃圈热点速报", "妆造配色与风格拆解", "娃衣尺码与面料百科", "娃展日历"]
+  },
+  "output_settings": {
+    "daily_md_dir": "daily_radar",
+    "web_data_file": "data.js",
+    "assets_dir": "assets",
+    "keep_recent_days": 14,
+    "max_news_per_day": 6,
+    "max_lookbooks_per_day": 6
+  }
+}
