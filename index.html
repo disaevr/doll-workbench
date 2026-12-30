@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>娃衣灵感雷达 · 妆造图库与资讯工作台</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#fbf8f3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="娃衣工作台" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <div class="brand-title" onclick="resetAll()">👗 娃衣灵感雷达</div>
+          <button class="pill-cloud" onclick="openCloudModal()">☁️ 08:00 云端巡航 ›</button>
+        </div>
+        <div class="brand-sub" id="metaSub">加载中...</div>
+      </div>
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="搜娃种 / 风格 / 拜年服 / Labubu..." />
+        <button class="btn" onclick="hardRefresh()" title="绕过缓存刷新云端最新数据">🔄 刷新</button>
+      </div>
+    </header>
+
+    <!-- Desktop Nav & Audience Preview Mode -->
+    <div class="nav-strip">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="looks">👗 妆造墙</button>
+        <button class="tab-btn" data-tab="news">🔥 今日热点</button>
+        <button class="tab-btn" data-tab="wiki">📚 娃衣百科</button>
+        <button class="tab-btn" data-tab="radar">⚙️ 雷达与云同步</button>
+      </div>
+      <div class="right-tools">
+        <button class="btn btn-xs btn-sage" id="audienceBtn" onclick="toggleAudienceMode()" title="开启后隐藏仅自用的小红书/Ins原图，预览对外公开站效果">👁️ 受众预览：关</button>
+        <button class="btn btn-xs" id="favOnlyBtn" onclick="toggleFavOnly()">❤️ 仅看收藏</button>
+        <button class="btn btn-xs btn-soft" onclick="openShortcutGuide()">📱 iPhone 3秒收图</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: IMAGE-FIRST LOOKBOOK WALL -->
+    <section id="tab-looks">
+      <div class="ticker-banner" onclick="switchTab('news')">
+        <div class="ticker-left">
+          <span class="ticker-tag">今日速报</span>
+          <span class="ticker-text" id="tickerHeadline">加载中...</span>
+        </div>
+        <span class="ticker-more">看全文 ›</span>
+      </div>
+
+      <div class="filter-strip">
+        <div class="chips" id="catChips"></div>
+        <div class="section-hint" id="lookCountLabel"></div>
+      </div>
+
+      <div class="look-grid" id="lookGrid"></div>
+    </section>
+
+    <!-- TAB 2: DAILY NEWS & PORTALS -->
+    <section id="tab-news" class="hidden">
+      <div class="section-head" style="margin-top:4px;">
+        <h2>🔥 娃圈每日热点速报</h2>
+        <select id="dateSelect" title="切换历史日报"></select>
+      </div>
+
+      <div class="desk-layout">
+        <div id="newsList"></div>
+        <aside>
+          <div class="card">
+            <div class="card-top">
+              <h3 style="font-size:15px;">📅 近期娃展 & 换季节点预警</h3>
+              <span class="section-hint">提前备灵感</span>
+            </div>
+            <div id="nodesList"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-head">
+        <h2>🧭 小红书 / Ins / X / BOOTH 热点直达传送门</h2>
+        <span class="section-hint">逛到好图点底部 ➕ 3 秒入库</span>
+      </div>
+      <div class="portal-grid" id="portalGrid"></div>
+    </section>
+
+    <!-- TAB 3: DOLL OUTFIT WIKI -->
+    <section id="tab-wiki" class="hidden">
+      <div class="section-head" style="margin-top:4px;">
+        <h2>📚 娃衣长青知识库</h2>
+        <span class="section-hint">未来面向受众的核心护城河内容</span>
+      </div>
+      <div class="chips" id="wikiChips" style="margin-bottom:14px;"></div>
+      <div class="wiki-grid" id="wikiGrid"></div>
+    </section>
+
+    <!-- TAB 4: RADAR & CLOUD SYNC -->
+    <section id="tab-radar" class="hidden">
+      <div id="radarContainer"></div>
+    </section>
+  </div>
+
+  <!-- Desktop Floating Button -->
+  <button class="fab" onclick="openAddLookModal()">➕ 存美图 / 妆造</button>
+
+  <!-- iPhone Native 5-Slot Bottom Tab Bar -->
+  <nav class="mobile-nav">
+    <button class="mnav-btn active" data-tab="looks" onclick="switchTab('looks')"><span class="ico">👗</span>妆造墙</button>
+    <button class="mnav-btn" data-tab="news" onclick="switchTab('news')"><span class="ico">🔥</span>热点</button>
+    <button class="mnav-btn mnav-add" onclick="openAddLookModal()"><span class="ico">➕</span>存美图</button>
+    <button class="mnav-btn" data-tab="wiki" onclick="switchTab('wiki')"><span class="ico">📚</span>百科</button>
+    <button class="mnav-btn" data-tab="radar" onclick="switchTab('radar')"><span class="ico">⚙️</span>雷达</button>
+  </nav>
+
+  <!-- Universal Slide-Up Modal -->
+  <div class="modal-mask hidden" id="modalMask" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet" id="modalSheet"></div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
