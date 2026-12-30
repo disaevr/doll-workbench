@@ -1,0 +1,19 @@
+{
+  "name": "娃衣灵感雷达 · 妆造与资讯工作台",
+  "short_name": "娃衣工作台",
+  "description": "纯云端娃衣资讯、全品类妆造瀑布流、配色拆解与娃衣百科工作台（iPhone 快捷收图）",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbf8f3",
+  "theme_color": "#fbf8f3",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
