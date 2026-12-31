@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="q1bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f2fa"/>
+      <stop offset="50%" stop-color="#fbf7f1"/>
+      <stop offset="100%" stop-color="#f1e4d8"/>
+    </linearGradient>
+    <linearGradient id="q1card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d96b52"/>
+      <stop offset="100%" stop-color="#b24c38"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#q1bg)"/>
+  <circle cx="695" cy="90" r="115" fill="#746496" opacity="0.11"/>
+  <circle cx="105" cy="390" r="120" fill="#d96b52" opacity="0.11"/>
+  <rect x="24" y="24" width="752" height="402" rx="22" fill="none" stroke="#746496" stroke-opacity="0.2" stroke-width="2"/>
+  <rect x="52" y="48" width="196" height="28" rx="14" fill="#746496"/>
+  <text x="150" y="67" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">2027 Q1 跨城娃展核验日历</text>
+  <text x="52" y="122" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#2c2420">JAN – APR 2027 EXPO</text>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="52" y="146" width="424" height="42" rx="10" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="68" y="172" font-size="13.5" font-weight="800" fill="#d96b52">01/10</text>
+    <text x="124" y="172" font-size="13.5" font-weight="700" fill="#2c2420">深圳 PAKAMAKA（暂定 · 官网显示摊满）</text>
+    <rect x="52" y="196" width="424" height="42" rx="10" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="68" y="222" font-size="13.5" font-weight="800" fill="#4f7f6b">02/14</text>
+    <text x="124" y="222" font-size="13.5" font-weight="700" fill="#2c2420">广岛 I・Doll VOL.8 · 广岛产业会馆</text>
+    <rect x="52" y="246" width="424" height="42" rx="10" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="68" y="272" font-size="13.5" font-weight="800" fill="#d96b52">02/28</text>
+    <text x="124" y="272" font-size="13.5" font-weight="700" fill="#2c2420">广州 GZDP 越秀会展 / 上海 PAKAMAKA</text>
+    <rect x="52" y="296" width="424" height="42" rx="10" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="68" y="322" font-size="13.5" font-weight="800" fill="#746496">03/07</text>
+    <text x="124" y="322" font-size="13.5" font-weight="700" fill="#2c2420">东京 I・Doll VOL.79（1100 摊位）</text>
+    <rect x="52" y="346" width="424" height="42" rx="10" fill="#ffffff" stroke="#e6dccf"/>
+    <text x="68" y="372" font-size="13.5" font-weight="800" fill="#c97e38">03/13</text>
+    <text x="124" y="372" font-size="13.5" font-weight="700" fill="#2c2420">台北 MDP30 · 三重区综合体育馆 1F</text>
+  </g>
+  <g transform="translate(502, 86) rotate(3)">
+    <rect width="240" height="292" rx="20" fill="url(#q1card)"/>
+    <circle cx="0" cy="196" r="12" fill="#f5ede4"/>
+    <circle cx="240" cy="196" r="12" fill="#f5ede4"/>
+    <line x1="20" y1="196" x2="220" y2="196" stroke="#ffffff" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="2"/>
+    <text x="24" y="44" font-family="Georgia, serif" font-size="12" letter-spacing="2.5" fill="#fde3db">EXPO PASS 2027</text>
+    <text x="24" y="84" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#ffffff">春季加场预告</text>
+    <text x="24" y="118" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#fff0eb">• 03/14 成都 PAKAMAKA</text>
+    <text x="24" y="140" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#fff0eb">• 03/21 北京 PAKAMAKA</text>
+    <text x="24" y="162" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" fill="#fff0eb">• 04/18 广州 LuckyDollBox</text>
+    <text x="24" y="232" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700" fill="#ffefc7">★ 出行前核验官方最新票务</text>
+    <text x="24" y="256" font-family="Georgia, serif" font-size="11" fill="#fde3db" opacity="0.85">DOLL WORKBENCH · VERIFIED</text>
+  </g>
+</svg>
