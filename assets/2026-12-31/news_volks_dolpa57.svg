@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="vkbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2eff8"/>
+      <stop offset="55%" stop-color="#f8f6fb"/>
+      <stop offset="100%" stop-color="#ece8f4"/>
+    </linearGradient>
+    <linearGradient id="vkcard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c3e66"/>
+      <stop offset="100%" stop-color="#4e467a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#vkbg)"/>
+  <circle cx="700" cy="80" r="120" fill="#746496" opacity="0.12"/>
+  <circle cx="100" cy="395" r="115" fill="#4f7f6b" opacity="0.1"/>
+  <rect x="24" y="24" width="752" height="402" rx="22" fill="none" stroke="#746496" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="54" y="54" width="188" height="30" rx="15" fill="#746496"/>
+  <text x="148" y="74" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="700" fill="#ffffff">BJD / DD 官方档期速递</text>
+  <text x="54" y="138" font-family="Georgia, serif" font-size="38" font-weight="700" fill="#252130">VOLKS &amp; AZONE</text>
+  <text x="54" y="176" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#524861">DD KAITO 2.0 常规预购 · 1 月衣装目录</text>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="54" y="206" width="406" height="54" rx="12" fill="#ffffff" stroke="#ded6ec"/>
+    <text x="72" y="230" font-size="13" font-weight="800" fill="#2c3e66">2027/01/16–24 (JST)</text>
+    <text x="72" y="249" font-size="13" font-weight="700" fill="#252130">DD KAITO 2.0 开启预购（¥84,700 · 新素体）</text>
+    <rect x="54" y="272" width="406" height="54" rx="12" fill="#ffffff" stroke="#ded6ec"/>
+    <text x="72" y="296" font-size="13" font-weight="800" fill="#746496">2027/01/12 截稿 → 04/18 举办</text>
+    <text x="72" y="315" font-size="13" font-weight="700" fill="#252130">Dolls Party 57 摊主募集 · 东京 Big Sight</text>
+    <rect x="54" y="338" width="406" height="54" rx="12" fill="#ffffff" stroke="#ded6ec"/>
+    <text x="72" y="362" font-size="13" font-weight="800" fill="#4f7f6b">2027年1月发售目录</text>
+    <text x="72" y="381" font-size="13" font-weight="700" fill="#252130">AZONE 公布 1/12 · 1/6 · 1/3 冬季衣装企划</text>
+  </g>
+  <g transform="translate(490, 86) rotate(-3)">
+    <rect width="248" height="280" rx="22" fill="url(#vkcard)"/>
+    <text x="26" y="46" font-family="Georgia, serif" font-size="12" letter-spacing="3" fill="#cfc6ee">SPEC NOTE</text>
+    <text x="26" y="88" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" fill="#ffffff">新素体版型提醒</text>
+    <line x1="26" y1="108" x2="222" y2="108" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.5"/>
+    <text x="26" y="142" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#e6e1f7">• KAITO 2.0 换用男体</text>
+    <text x="26" y="164" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#e6e1f7">  DD Base Body 2.0</text>
+    <text x="26" y="196" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#e6e1f7">• 胸肩比例与头围微调</text>
+    <text x="26" y="218" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#e6e1f7">• 旧款紧身打版注意核对</text>
+    <text x="26" y="252" font-family="Georgia, serif" font-size="11.5" fill="#d9c698">DOLPA 56 → 57 RADAR</text>
+  </g>
+</svg>
