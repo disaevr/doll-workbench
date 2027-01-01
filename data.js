@@ -2,7 +2,7 @@ window.DOLL_WORKBENCH_DATA = {
   "meta": {
     "appName": "娃衣灵感雷达",
     "subtitle": "全品类娃衣资讯 · 妆造图库 · 娃衣百科",
-    "lastUpdated": "2026-12-31 11:10（北京时间 · 全真图升级已完成）",
+    "lastUpdated": "2027-01-01 08:05（北京时间）",
     "scheduleText": "每天 08:00 云端自动巡航（北京时间）",
     "version": "1.0",
     "defaultGithubRepo": "disaevr/doll-workbench",
@@ -47,6 +47,78 @@ window.DOLL_WORKBENCH_DATA = {
     }
   ],
   "lookbooks": [
+    {
+      "id": "look-20270101-1",
+      "title": "如猫般软糯 · 15cm 软脸毛绒挂件粉猫耳与欧根纱叠穿",
+      "categoryId": "vinyl",
+      "sizeLabel": "15cm 软脸毛绒挂件 / Labubu 可参考",
+      "style": "奶甜猫系",
+      "image": "./assets/2027-01-01/look_vinyl_nyota_cat_2027.jpg",
+      "palette": ["#EED7D3", "#F7F1E7", "#C99D94", "#A89588", "#5D4A42"],
+      "breakdown": "浅粉仿兔毛猫耳连帽套（金珠挂链开孔） + 象牙白薄纱欧根纱蝴蝶结短裙（细棉蕾丝下摆） + 迷你白针织小猫手握玩偶 + 粗陶小碟与满天星干花造景",
+      "fabricTips": "15cm 软脸毛绒挂件头身偏圆，欧根纱外裙内需加柔软纯棉里布避免毛边摩擦；猫耳帽顶部预留 4–6mm 金属珠链穿孔并做锁边加固，防止外出挂包时拉丝。",
+      "xhsQuery": "Nyota 像猫一样 挂件 娃衣 粉猫耳",
+      "insQuery": "nyota like a cat plush pendant pastel outfit",
+      "sourcePlatform": "趋势参考图（原创生成）",
+      "sourceCredit": "娃衣灵感雷达 · POP MART Nyota 1/1 发售趋势",
+      "sourceUrl": "https://sg.syioknya.com/promotion/38388-pop-mart-nyota-like-cat-plush-jan-2027",
+      "date": "2027-01-01",
+      "visibility": "public"
+    },
+    {
+      "id": "look-20270101-2",
+      "title": "青釉园游 · 4分 BJD 天青雪纺汉风襦裙与柿红绣带",
+      "categoryId": "bjd",
+      "sizeLabel": "4分 BJD / DDS / 3分通用参考",
+      "style": "国风汉服",
+      "image": "./assets/2027-01-01/look_bjd_hanfu_garden_2027.jpg",
+      "palette": ["#9DB7A6", "#EFE8DC", "#B55D4C", "#CBB279", "#3E2D26"],
+      "breakdown": "天青玉色薄雪纺广袖罩衫 + 象牙白金线细滚边交领内衫 + 柿红碎花刺绣织锦腰封 + 浅青玉梅花发簪与耳坠 + 琥珀琉璃眼与冬日梅枝造景",
+      "fabricTips": "4分微缩汉服切忌选用厚硬提花缎，真丝欧根纱或 8–10 姆米薄雪纺才能自然垂出仙气折痕；柿红绣带背面建议衬一层米白薄棉布，降低长时间贴合腰部移色风险。",
+      "xhsQuery": "4分 BJD 天青 汉服 襦裙 园游会",
+      "insQuery": "1/4 bjd celadon hanfu silk chiffon outfit",
+      "sourcePlatform": "趋势参考图（原创生成）",
+      "sourceCredit": "娃衣灵感雷达 · VOLKS DDS 猫猫园游会趋势",
+      "sourceUrl": "https://dollfie.volks.co.jp/event/dolpa_after/dolpa56.html",
+      "date": "2027-01-01",
+      "visibility": "public"
+    },
+    {
+      "id": "look-20270101-3",
+      "title": "复古飞行员包挂 · 13–17cm 搪胶毛绒皮革风镜与条纹围巾 OOTD",
+      "categoryId": "vinyl",
+      "sizeLabel": "13–17cm 搪胶毛绒挂件 / Labubu",
+      "style": "复古包挂",
+      "image": "./assets/2026-12-31/news_popmart_1231.jpg",
+      "palette": ["#6B4A38", "#7C262B", "#E9DFCF", "#B88B63", "#2E241E"],
+      "breakdown": "深棕仿皮飞行员护耳帽（预留双耳口） + 做旧古铜双镜片微缩风镜 + 酒红奶白宽条纹粗针织围巾 + 焦糖荔枝纹托特包古铜扣挂搭",
+      "fabricTips": "包挂风镜尽量选轻质树脂镜片与软弹松紧带，避免硬塑料压痕擦伤搪胶脸妆；仿皮护耳帽内侧贴浅色超柔绒衬里，长途通勤挂包时减少染料摩擦。",
+      "xhsQuery": "Labubu 飞行员帽 风镜 挂包 OOTD",
+      "insQuery": "vinyl plush pendant aviator goggles bag charm ootd",
+      "sourcePlatform": "趋势参考图（原创生成）",
+      "sourceCredit": "娃衣灵感雷达 · 跨年潮玩包挂趋势棚拍",
+      "sourceUrl": "",
+      "date": "2027-01-01",
+      "visibility": "public"
+    },
+    {
+      "id": "look-20270101-4",
+      "title": "暗绯哥特 · 3分/4分 BJD 双马尾酒红蕾丝衬衫与条纹马甲裙",
+      "categoryId": "bjd",
+      "sizeLabel": "3分 / 4分 BJD / DD 适用",
+      "style": "暗黑哥特",
+      "image": "./assets/2026-12-31/news_expo_volks_2027.jpg",
+      "palette": ["#7A1E26", "#1E1D21", "#5D5E63", "#D6B8AC", "#4A2E23"],
+      "breakdown": "栗棕大卷双马尾与暗红蝴蝶结发夹 + 酒红木耳边灯笼袖衬衫 + 灰黑竖条纹细银链修身马甲 + 多层黑色网纱百褶短裙 + 绊带中筒袜与黑漆皮鞋",
+      "fabricTips": "酒红与纯黑是 BJD 树脂/DD 软胶高风险移色组合，内里务必搭配白色高弹防染打底衫或贴局部防染膜；马甲细链选用 1–1.5mm 轻量金属链，视觉精致且不会勾破网纱。",
+      "xhsQuery": "BJD 暗黑哥特 酒红马甲 双马尾 娃衣",
+      "insQuery": "volks dd bjd gothic burgundy blouse vest outfit",
+      "sourcePlatform": "官网/公开资讯图",
+      "sourceCredit": "VOLKS Dolls Party 官方 Tenshi-no-Sumika 展场实拍",
+      "sourceUrl": "https://dollfie.volks.co.jp/event/dolpa_after/dolpa56.html",
+      "date": "2027-01-01",
+      "visibility": "public"
+    },
     {
       "id": "look-20261231-6",
       "title": "丁未羊年 · 15cm 棉花娃奶油小羊绒帽与羊角斗篷",
@@ -157,6 +229,123 @@ window.DOLL_WORKBENCH_DATA = {
     }
   ],
   "dailyBriefings": [
+    {
+      "date": "2027-01-01",
+      "headline": "元旦刊：POP MART Nyota「如猫般」1/1 登陆新加 5 店 + VOLKS Dolpa 56 事后贩售 1/16 携 DDS「猫猫」汉风华服登场 + AZONE 1/8 上市分体浴衣与自粘包娃布 + BOOTH 新年福袋扎堆",
+      "mdPath": "daily_radar/2027-01-01.md",
+      "hotNews": [
+        {
+          "id": "news-20270101-1",
+          "image": "./assets/2027-01-01/look_vinyl_nyota_cat_2027.jpg",
+          "imageCaption": "15cm 软脸毛绒挂件趋势棚拍：粉猫耳毛绒帽配象牙白欧根纱裙（原创）",
+          "title": "POP MART Nyota「Like a Cat」软脸毛绒挂件元旦登陆新加 5 店，星星人与天线宝宝美区接档",
+          "categoryId": "vinyl",
+          "heat": 5,
+          "tags": ["POP MART", "Nyota", "毛绒挂件", "猫系穿搭"],
+          "summary": "Nyota Like a Cat 软脸毛绒挂件（约 15cm 不含挂环，美区官网 12/23 已售 $21.99）于今日 2027/01/01 正式登陆新加坡 5 家指定门店（S$24.90，支持线上下单门店自提）；韩区供应商排期 1/4 起发货。同期美区官网 01/01 01:00 EST（北京时间 09:00）同步上线星星人 Shining Life 挂件（12.5–14.5cm）及天线宝宝挂件盲盒（10–11cm）。",
+          "outfitAngle": "官方造型含粉猫耳帽 + 薄纱蝴蝶结裙、抱迷你小猫等元素，为 15–17cm 搪胶与棉花娃提供了“奶甜早春 + 情人节过渡”现成穿搭模板。",
+          "xhsQuery": "Nyota 像猫一样 挂件 娃衣 粉猫耳",
+          "sourceNote": "POP MART SG/US 官网 & Syioknya SG（2027-01-01）",
+          "visibility": "public"
+        },
+        {
+          "id": "news-20270101-2",
+          "image": "./assets/2027-01-01/look_bjd_hanfu_garden_2027.jpg",
+          "imageCaption": "4分 BJD 天青雪纺汉风襦裙与柿红刺绣腰封趋势棚拍（原创）",
+          "title": "VOLKS Dolpa 56 事后贩售定档 1/16：DDS「猫猫」园游会华服与 SD 20 周年双娃领衔冬季衣装",
+          "categoryId": "bjd",
+          "heat": 5,
+          "tags": ["VOLKS", "Dolpa56", "DDS猫猫", "汉风华服"],
+          "summary": "VOLKS 官方确认 Dolpa 56 After Event 于 2027/01/16（周六）登陆门店与线上（10:00 JST 购物车开售）。重点新品含《药屋少女的呢喃》DDS 猫猫（园游会华服，¥79,200 限量）、原宿 20 周年 SD くるみ & みるく（各 ¥132,000，线上抽选 1/15–17），以及 2027/01/16–24 全员可订的 DD KAITO 2.0（¥84,700）与千本樱衣装套组（¥19,800）。冬季衣装同步开售樱花乙女、银喉长尾山雀毛绒装与 Y2K 辣妹豹纹系。",
+          "outfitAngle": "园游会系“天青雪纺 × 柿红刺绣腰封 × 玉簪”低饱和汉风配色，恰合 2027 春节国风拍娃审美；3/4 分换装玩家记得内搭纯棉防染打底。",
+          "xhsQuery": "DDS 猫猫 园游会 娃衣 4分汉服",
+          "sourceNote": "VOLKS Dolpa 56 官方 After Event 页面",
+          "visibility": "public"
+        },
+        {
+          "id": "news-20270101-3",
+          "image": "./assets/2026-12-31/look_ob11_cafe.jpg",
+          "imageCaption": "GSC 粘土娃日系和风围裙制服实物图，呼应 1/12 分体浴衣上新风向",
+          "title": "AZONE 公布 1/8 上市 1/12・1/6・1/3 衣装目录：分体浴衣、磁吸兽耳尾与自粘包娃布亮眼",
+          "categoryId": "ob11",
+          "heat": 5,
+          "tags": ["AZONE", "1/12浴衣", "磁吸兽耳", "包娃布"],
+          "summary": "AZONE Direct Store 定于 2027/01/08（一般渠道 1/7 起出货）正式发售 1 月衣装目录：1/12 尺码推出分体式浴衣（朝颜 / 金鱼＆水风船款）及聚氨酯木屐、兽耳＆磁吸尾套组；1/6 推出长袖睡衣套装、4 色露肩裙与双版型护士服；1/3 推出发夹式兽耳＆磁吸尾套组；同时全面上市 25/35cm 四花色「自粘多功能包娃布」。",
+          "outfitAngle": "分体式和服大幅降低 1/12 小素体穿脱卡肩难度；发夹兽耳 + 磁吸尾可一键改造日常学院风，自粘包娃布更是带娃逛展神器。",
+          "xhsQuery": "AZONE 1/12 分体浴衣 娃用自粘包裹布",
+          "sourceNote": "AZONE 官方新闻 archives/72499",
+          "visibility": "public"
+        },
+        {
+          "id": "news-20270101-4",
+          "image": "./assets/2026-12-31/look_cotton_lamb_2027.jpg",
+          "imageCaption": "冬日毛绒针织动物斗篷趋势参考图（原创）",
+          "title": "BOOTH 2027 新年福袋扎堆上架：10cm 棉花娃耳罩毛球套、手钩斗篷与 OB11 针织热卖",
+          "categoryId": "cotton",
+          "heat": 4,
+          "tags": ["BOOTH", "2027福袋", "10cm棉花娃", "针织毛球"],
+          "summary": "日本创作市集 BOOTH 迎来 2027 元旦娃衣福袋热潮：Moko's Dolls 推出 OB11/粘土娃随机 3 点福袋，mokosnui（¥2,500）与おにぎり屋（¥1,500）等店上线 10cm/11cm 棉花娃 2027 福袋，＊マーガレット＊ 推出 10 套限定福袋（¥1,650）。冬日应季单品集中在耳罩毛球四件套、手钩毛绒斗篷、20cm 薄荷熊耳邦尼特帽与 OB11 麻花针织上衣。",
+          "outfitAngle": "年初“百元级盲袋混搭”叠加“针织薄打底 + 毛球耳罩”，低明度焦糖棕与薄荷奶白在冬季自然光下拍娃最干净。",
+          "xhsQuery": "BOOTH 10cm 娃衣 福袋 邦尼特帽",
+          "sourceNote": "BOOTH 公开在售页面（booth.pm/ja/items/9393643）",
+          "visibility": "public"
+        },
+        {
+          "id": "news-20270101-5",
+          "image": "./assets/2026-12-31/look_ob11_navy_uniform.jpg",
+          "imageCaption": "OB11 / 粘土娃深海军蓝双穿西装制服趋势棚拍（原创）",
+          "title": "GSC 粘土人 20 周年东南亚巡展 1/3 收官：结束乐队 T 恤已出货，毛绒替换素体原型持续受瞩目",
+          "categoryId": "ob11",
+          "heat": 4,
+          "tags": ["GSC", "粘土娃", "结束乐队", "毛绒素体"],
+          "summary": "Good Smile Company 官网显示粘土人 20 周年东南亚巡展（马来西亚站，12/19–01/03）即将收官；客服 12/25–28 更新确认《孤独摇滚》结束乐队 T 恤粘土娃衣装已于 12/23 起陆续发货，Blythe Kawaii Showa Shelly 于 12/18 发售，《镜之国：爱丽丝 Another Color》粘土娃仍待最终新出货日通知；12 月公开涂装原型的 Nendoroid More Plushie Body 毛绒素体保持高讨论度。",
+          "outfitAngle": "随着官方入局毛绒替换素体，粘土人头部玩家或可跨界混穿 10cm 棉花娃斗篷，选款时优先关注宽松系带领口。",
+          "xhsQuery": "粘土娃 结束乐队 娃衣 粘土人 毛绒素体",
+          "sourceNote": "GSC 官网 / news/7163 & 7174 / 客服 12-28 更新",
+          "visibility": "public"
+        },
+        {
+          "id": "news-20270101-6",
+          "image": "./assets/2026-12-31/news_expo_volks_2027.jpg",
+          "imageCaption": "VOLKS Dolls Party 官方 Tenshi-no-Sumika 展场高定娃衣实拍",
+          "title": "东京 I・Doll VOL.79 申请 1/4 截稿，PAKAMAKA 晒出 2027 全年 27 场日程、台北 MDP30 展示阵容",
+          "categoryId": "bjd",
+          "heat": 5,
+          "tags": ["I・Doll79", "PAKAMAKA", "MDP30", "娃展排期"],
+          "summary": "东京 Big Sight 南 3・4 馆举办的 I・Doll VOL.79（2027/03/07）1,100 摊位已满员无追加募集，出展申请系统最终截止日为 2027/01/04（一般门票暂未开售）。PAKAMAKA 官网挂出 2027 全年 27 场巡展日程，首站 01/10 深圳站玩家票已开放公示；台北 MDP30（03/13）官网活动页展示韩国瓷偶艺术家 Sunday Child 与知名 BJD 服饰品牌 TTYA 等参展介绍。",
+          "outfitAngle": "Q1 展会密度骤升，1 月上中旬深圳首展后将迎来春节前现拍潮，建议提前备齐防损自粘布、发夹与随身修妆包。",
+          "xhsQuery": "PAKAMAKA 深圳 2027 票务 MDP30 I・Doll79",
+          "sourceNote": "I・Doll VOL.79 / PAKAMAKA / MDP30 官网",
+          "visibility": "public"
+        }
+      ],
+      "upcomingNodes": [
+        {
+          "date": "01/03 – 01/04",
+          "title": "GSC 20 周年东南亚巡展闭幕 · I・Doll VOL.79 申请截稿",
+          "categoryId": "ob11",
+          "tip": "1/3 为马来西亚巡展最后一天；1/4 为东京 I・Doll VOL.79 出展申请系统最终截止日，后续盯紧一般入场券开售。"
+        },
+        {
+          "date": "01/08（周五）",
+          "title": "AZONE 2027 年 1 月衣装目录与自粘包娃布上市",
+          "categoryId": "ob11",
+          "tip": "包含 1/12 分体浴衣、1/12 及 1/3 磁吸兽耳尾巴与 4 款自粘包裹布，适合春节外拍和逛展准备。"
+        },
+        {
+          "date": "01/10（暂定）",
+          "title": "PAKAMAKA 2027 深圳站开年首展",
+          "categoryId": "bjd",
+          "tip": "官网已公示 2027 全年 27 场排期及深圳玩家票页面，出行前请再次核验官方小红书最终场馆与入场要求。"
+        },
+        {
+          "date": "01/15 – 01/24",
+          "title": "VOLKS Dolpa 56 事后贩售（DDS 猫猫 / KAITO 2.0）",
+          "categoryId": "bjd",
+          "tip": "SD 20 周年双娃 1/15–17 抽选；DDS 猫猫及冬季衣装 1/16 限量发售；DD KAITO 2.0 与千本樱套组 1/16–24 全员可订。"
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "headline": "POP MART 跨年三连发 CRYBABY 飞行鹰 & 星星人挂件 + 「善绵绵」引爆丁未羊年小羊斗篷 + GSC《P3R》双穿制服开订 + 1/10 深圳 PAKAMAKA 打响 2027 娃展首站",
@@ -394,6 +583,21 @@ window.DOLL_WORKBENCH_DATA = {
         "点数 / 几件套：指一整套娃衣包含的单品数量（如“5点套”=帽子+外套+衬衫+裙子+袜子），收货第一时间按点数清点防漏小配件。",
         "普体 / 胖胖体 / 海星体 / 骨架：棉花娃常见体型分类；有骨可凹造型但穿紧身衣受限，无骨软糯好穿脱。",
         "摊宣：线下娃展（DP/DTP 等）开展前，手作店家发布的展位号、参展新品图透与限购规则。"
+      ]
+    },
+    {
+      "id": "kb-expo-carry",
+      "group": "care",
+      "groupName": "防染色与洗护",
+      "title": "带娃逛展与冬季外拍防损便携清单",
+      "summary": "2027 Q1 娃展扎堆开启，外出拍雪景或逛展时做好缓冲包裹、防静电与小件防丢，才能把妆面与新娃衣完好带回家。",
+      "visibility": "public",
+      "bullets": [
+        "透明痛包 vs 自粘包裹布：挂包/痛包适合展示 10–17cm 棉花娃与搪胶挂件（注意避开包链五金刮花脸妆）；BJD、粘土娃与易压皱的纱裙更建议用“自粘多功能包裹布”（如 AZONE 同款逻辑）单层裹好，摊开还能当现场换装防污垫。",
+        "冬季毛绒防静电护理：羊羔绒斗篷、长毛兽耳和 BJD 化纤假发在冬季干燥空气里极易炸毛吸灰，随身带一支金属齿迷你排梳与小瓶防静电娃用顺发喷雾（或微湿纸巾轻抚表面）。",
+        "防丢小配件分装：OB11/粘土娃磁吸手型与发夹、1/3 磁吸兽耳尾、迷你眼镜和鞋子务必单独放进硬质小药盒/拉链袋，换装拍照时先放进浅盘再拆，避免掉入展会地毯缝隙。",
+        "随身急救修护包：棉签（尖头）、少量蓝丁胶（临时固定头饰/小道具摆拍）、纯白防染打底备用件，遇到临时买下的深色新娃衣想现场试穿时先垫再穿。",
+        "户外光影与低温保护：冬日低温下树脂和搪胶素体更脆，换手型/扭关节前先用手心捂暖再操作；雪景或逆光拍摄时优先使用白卡纸或透明手机壳反光补眼神光。"
       ]
     }
   ],
