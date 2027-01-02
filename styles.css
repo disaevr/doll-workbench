@@ -162,7 +162,8 @@ select:focus, input:focus, textarea:focus {
   gap: 5px;
   text-decoration: none;
 }
-.btn:active { transform: scale(0.97); }
+.btn:active { transform: scale(0.96); background: var(--surface-3); }
+.btn:disabled { opacity: 0.68; cursor: wait; }
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -760,8 +761,9 @@ select:focus, input:focus, textarea:focus {
   .wrap { padding: calc(12px + env(safe-area-inset-top)) 12px calc(88px + env(safe-area-inset-bottom)); }
   .topbar { gap: 9px; padding-bottom: 10px; margin-bottom: 10px; }
   .brand-title { font-size: 18px; }
-  .controls { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-  .controls input[type="search"] { width: 100%; font-size: 16px; }
+  .controls { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: stretch; }
+  .controls input[type="search"] { width: 100%; font-size: 16px; min-height: 42px; }
+  .btn-refresh { min-height: 42px; padding: 8px 14px; font-size: 13.5px; white-space: nowrap; }
   select, input[type="text"], input[type="password"], input[type="url"], textarea { font-size: 16px; }
 
   .tabs { display: none; }
