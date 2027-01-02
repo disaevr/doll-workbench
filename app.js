@@ -6,9 +6,19 @@ const VIS_OVERRIDE_KEY = 'doll_wb_vis_v1';
 const GH_CFG_KEY = 'doll_wb_github_cfg_v1';
 const DATA_CHECK_KEY = 'doll_wb_last_data_check_v1';
 
-const favs = JSON.parse(localStorage.getItem(FAV_KEY) || '{}');
-const visOverrides = JSON.parse(localStorage.getItem(VIS_OVERRIDE_KEY) || '{}');
-let ghCfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || 'null') || {
+function safeGetStorage(storage, key, fallback) {
+  try { return storage.getItem(key) ?? fallback; } catch (e) { return fallback; }
+}
+function safeSetStorage(storage, key, val) {
+  try { storage.setItem(key, val); } catch (e) {}
+}
+function safeRemoveStorage(storage, key) {
+  try { storage.removeItem(key); } catch (e) {}
+}
+
+const favs = JSON.parse(safeGetStorage(localStorage, FAV_KEY, '{}') || '{}');
+const visOverrides = JSON.parse(safeGetStorage(localStorage, VIS_OVERRIDE_KEY, '{}') || '{}');
+let ghCfg = JSON.parse(safeGetStorage(localStorage, GH_CFG_KEY, 'null') || 'null') || {
   repo: (D.meta && D.meta.defaultGithubRepo) || '',
   branch: 'main',
   token: ''
@@ -264,12 +274,94 @@ function fallbackCopy(text, done) {
   document.body.removeChild(ta);
 }
 
-function hardRefresh() {
-  sessionStorage.removeItem(DATA_CHECK_KEY);
-  const u = new URL(window.location.href);
-  u.searchParams.set('v', Date.now());
-  window.location.replace(u.toString());
+let isRefreshing = false;
+
+async function hardRefresh() {
+  if (isRefreshing) return;
+  isRefreshing = true;
+  safeRemoveStorage(sessionStorage, DATA_CHECK_KEY);
+
+  const btn = document.getElementById('refreshBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ 刷新中...';
+  }
+  showToast('⏳ 正在拉取云端最新数据...');
+
+  if (!location.protocol.startsWith('http')) {
+    setTimeout(() => {
+      if (btn) { btn.disabled = false; btn.textContent = '🔄 刷新'; }
+      isRefreshing = false;
+      location.reload();
+    }, 250);
+    return;
+  }
+
+  try {
+    const bust = Date.now();
+    const [htmlRes, dataRes, userRes, dbItems] = await Promise.all([
+      fetch(`./?v=${bust}`, { cache: 'no-store' }).catch(() => null),
+      fetch(`./data.js?v=${bust}`, { cache: 'no-store' }),
+      fetch(`./user_looks.json?v=${bust}`, { cache: 'no-store' }).catch(() => null),
+      dbGetAllLooks()
+    ]);
+
+    // If index.html deployed a newer frontend bundle version, do a full page upgrade
+    if (htmlRes && htmlRes.ok) {
+      const htmlText = await htmlRes.text();
+      const verMatch = htmlText.match(/__APP_VER__\s*=\s*['"]([^'"]+)['"]/);
+      if (verMatch && window.__APP_VER__ && verMatch[1] !== window.__APP_VER__) {
+        const u = new URL(window.location.href);
+        u.searchParams.set('v', bust);
+        window.location.replace(u.toString());
+        return;
+      }
+    }
+
+    if (!dataRes.ok) throw new Error(`HTTP ${dataRes.status}`);
+    const jsText = await dataRes.text();
+    const sandbox = {};
+    (new Function('window', jsText))(sandbox);
+    if (sandbox.DOLL_WORKBENCH_DATA) {
+      window.DOLL_WORKBENCH_DATA = sandbox.DOLL_WORKBENCH_DATA;
+      D = sandbox.DOLL_WORKBENCH_DATA;
+      catMap = Object.fromEntries((D.categories || []).map(c => [c.id, c]));
+    }
+
+    if (userRes && userRes.ok) {
+      const arr = await userRes.json().catch(() => null);
+      if (Array.isArray(arr)) cloudUserLooks = arr;
+    }
+    if (Array.isArray(dbItems)) {
+      localDbLooks = dbItems;
+    }
+
+    invalidateLooksCache();
+    portalsRendered = false;
+    updateHeaderAndTicker();
+    renderCatChips();
+    tabDirty.looks = true;
+    tabDirty.news = true;
+    tabDirty.wiki = true;
+    tabDirty.radar = true;
+    renderActiveTabIfNeeded();
+
+    showToast(`✅ 已同步最新云端数据（${(D.meta && D.meta.lastUpdated) || '刚刚'}）`);
+  } catch (e) {
+    showToast('🔄 正在强制重载最新页面...');
+    const u = new URL(window.location.href);
+    u.searchParams.set('v', Date.now());
+    window.location.replace(u.toString());
+    return;
+  } finally {
+    isRefreshing = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔄 刷新';
+    }
+  }
 }
+window.hardRefresh = hardRefresh;
 
 function getEffectiveVisibility(item) {
   return visOverrides[item.id] || item.visibility || 'public';
@@ -326,7 +418,6 @@ function matchesSearch(obj) {
   if (!searchQuery) return true;
   return buildSearchIndex(obj).includes(searchQuery);
 }
-
 /* ---------------- Lazy Tab Rendering & Navigation ---------------- */
 function renderActiveTabIfNeeded() {
   if (activeTab === 'looks' && tabDirty.looks) {
@@ -394,7 +485,7 @@ function toggleFav(id, ev) {
   if (ev) ev.stopPropagation();
   const nextFav = !favs[id];
   if (nextFav) favs[id] = true; else delete favs[id];
-  localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+  safeSetStorage(localStorage, FAV_KEY, JSON.stringify(favs));
 
   if (favOnly) {
     renderLooks();
@@ -413,7 +504,7 @@ function toggleItemVisibility(id) {
   const cur = getEffectiveVisibility(item);
   const next = cur === 'public' ? 'private' : 'public';
   visOverrides[id] = next;
-  localStorage.setItem(VIS_OVERRIDE_KEY, JSON.stringify(visOverrides));
+  safeSetStorage(localStorage, VIS_OVERRIDE_KEY, JSON.stringify(visOverrides));
   renderLooks();
   openLookDetail(id);
   showToast(next === 'public' ? '已设为「可公开」：将来对外站可见' : '已设为「仅自用」：受众预览将自动隐藏');
@@ -770,7 +861,6 @@ function renderWiki() {
     </article>
   `).join('') : `<div class="empty-state">暂无匹配的百科词条</div>`;
 }
-
 /* ---------------- Render: Radar & Cloud Sync Settings ---------------- */
 function renderRadar() {
   tabDirty.radar = false;
@@ -842,7 +932,7 @@ function saveGithubCfg() {
     branch: (document.getElementById('cfgBranch').value || 'main').trim() || 'main',
     token: (document.getElementById('cfgToken').value || '').trim()
   };
-  localStorage.setItem(GH_CFG_KEY, JSON.stringify(ghCfg));
+  safeSetStorage(localStorage, GH_CFG_KEY, JSON.stringify(ghCfg));
   renderRadar();
   showToast('✅ GitHub 云端配置已保存到本机');
 }
@@ -1131,9 +1221,9 @@ async function checkFreshCloudDataInBackground() {
   // If cached data.js is already today's update (or today's 08:05 run hasn't happened yet), skip extra network fetch!
   if (curUpdated.startsWith(dateStr) || !afterMorningRun) return;
   // Throttle background check to once per 15 minutes per session
-  const lastCheck = Number(sessionStorage.getItem(DATA_CHECK_KEY) || 0);
+  const lastCheck = Number(safeGetStorage(sessionStorage, DATA_CHECK_KEY, '0') || 0);
   if (Date.now() - lastCheck < 15 * 60 * 1000) return;
-  sessionStorage.setItem(DATA_CHECK_KEY, String(Date.now()));
+  safeSetStorage(sessionStorage, DATA_CHECK_KEY, String(Date.now()));
 
   try {
     const res = await fetch(`./data.js?t=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' });
@@ -1188,6 +1278,14 @@ function init() {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(triggerSearch, 160);
   });
+
+  const refreshBtnEl = document.getElementById('refreshBtn');
+  if (refreshBtnEl) {
+    refreshBtnEl.addEventListener('click', e => {
+      e.preventDefault();
+      hardRefresh();
+    });
+  }
 
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
