@@ -1,9 +1,10 @@
-const D = window.DOLL_WORKBENCH_DATA;
-const catMap = Object.fromEntries(D.categories.map(c => [c.id, c]));
+let D = window.DOLL_WORKBENCH_DATA;
+let catMap = Object.fromEntries((D.categories || []).map(c => [c.id, c]));
 
 const FAV_KEY = 'doll_wb_favs_v1';
 const VIS_OVERRIDE_KEY = 'doll_wb_vis_v1';
 const GH_CFG_KEY = 'doll_wb_github_cfg_v1';
+const DATA_CHECK_KEY = 'doll_wb_last_data_check_v1';
 
 const favs = JSON.parse(localStorage.getItem(FAV_KEY) || '{}');
 const visOverrides = JSON.parse(localStorage.getItem(VIS_OVERRIDE_KEY) || '{}');
@@ -24,9 +25,24 @@ let currentBriefingIdx = 0;
 
 let cloudUserLooks = [];
 let localDbLooks = [];
+let cachedAllLooks = null;
+let filteredLooksList = [];
+let renderedLookCount = 0;
+const LOOK_PAGE_SIZE = 16;
+let lookObserver = null;
+
+// Lazy tab rendering tracking so hidden tabs never block first paint or compete for bandwidth
+const tabDirty = {
+  looks: true,
+  news: true,
+  wiki: true,
+  radar: true
+};
+
 let draftImageDataUrl = '';
 let draftPalette = ['#d96b52', '#f5efe6', '#8c7d72', '#4f7f6b'];
 
+/* ---------------- IndexedDB for Local High-Capacity Photos ---------------- */
 const DB_NAME = 'DollWorkbenchPhotoDB';
 const STORE_NAME = 'user_looks';
 
@@ -78,13 +94,14 @@ async function dbDeleteLook(id) {
   });
 }
 
+/* ---------------- Image Compression + Auto 5-Color Palette ---------------- */
 function processImageFile(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
       const img = new Image();
       img.onload = () => {
-        const maxW = 1080;
+        const maxW = 840;
         let w = img.width;
         let h = img.height;
         if (w > maxW) {
@@ -98,7 +115,7 @@ function processImageFile(file) {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
         const palette = extractPaletteFromImage(img);
         resolve({ dataUrl, palette, width: w, height: h });
       };
@@ -139,6 +156,7 @@ function extractPaletteFromImage(img) {
   return picked.map(([r, g, b]) => '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase());
 }
 
+/* ---------------- GitHub Cloud Sync (Zero-Server, Pure Static Repo) ---------------- */
 function utf8ToBase64(str) {
   return btoa(unescape(encodeURIComponent(str)));
 }
@@ -189,6 +207,7 @@ async function uploadLookToGitHub(item, jpegDataUrl) {
   }
 
   const cloudItem = { ...item, image: `./${imgPath}`, syncedToCloud: true };
+  delete cloudItem._searchText;
   list.unshift(cloudItem);
 
   await ghFetchJson(`https://api.github.com/repos/${repo}/contents/user_looks.json`, {
@@ -205,6 +224,7 @@ async function uploadLookToGitHub(item, jpegDataUrl) {
   return cloudItem;
 }
 
+/* ---------------- Helpers ---------------- */
 function esc(s) {
   return String(s || '')
     .replace(/&/g, '&amp;')
@@ -245,6 +265,7 @@ function fallbackCopy(text, done) {
 }
 
 function hardRefresh() {
+  sessionStorage.removeItem(DATA_CHECK_KEY);
   const u = new URL(window.location.href);
   u.searchParams.set('v', Date.now());
   window.location.replace(u.toString());
@@ -254,17 +275,77 @@ function getEffectiveVisibility(item) {
   return visOverrides[item.id] || item.visibility || 'public';
 }
 
+function invalidateLooksCache() {
+  cachedAllLooks = null;
+}
+
 function getAllLooks() {
+  if (cachedAllLooks) return cachedAllLooks;
   const map = new Map();
-  for (const x of [...localDbLooks, ...cloudUserLooks, ...D.lookbooks]) {
+  // Prefer cloud URL entries over massive local Base64 strings when synced
+  for (const x of [...cloudUserLooks, ...localDbLooks, ...(D.lookbooks || [])]) {
     if (!map.has(x.id)) map.set(x.id, x);
   }
-  return Array.from(map.values());
+  cachedAllLooks = Array.from(map.values());
+  return cachedAllLooks;
+}
+
+// Fast cached text index: NEVER stringifies massive Base64 image data!
+function buildSearchIndex(obj) {
+  if (typeof obj._searchText === 'string') return obj._searchText;
+  const parts = [
+    obj.title,
+    obj.categoryId,
+    (catMap[obj.categoryId] || {}).name,
+    obj.sizeLabel,
+    obj.style,
+    obj.breakdown,
+    obj.fabricTips,
+    obj.xhsQuery,
+    obj.insQuery,
+    obj.sourcePlatform,
+    obj.sourceCredit,
+    obj.date,
+    obj.summary,
+    obj.outfitAngle,
+    obj.groupName,
+    Array.isArray(obj.tags) ? obj.tags.join(' ') : '',
+    Array.isArray(obj.bullets) ? obj.bullets.join(' ') : ''
+  ];
+  const text = parts.filter(Boolean).join(' ').toLowerCase();
+  Object.defineProperty(obj, '_searchText', {
+    value: text,
+    enumerable: false,
+    configurable: true,
+    writable: true
+  });
+  return text;
 }
 
 function matchesSearch(obj) {
   if (!searchQuery) return true;
-  return JSON.stringify(obj).toLowerCase().includes(searchQuery);
+  return buildSearchIndex(obj).includes(searchQuery);
+}
+
+/* ---------------- Lazy Tab Rendering & Navigation ---------------- */
+function renderActiveTabIfNeeded() {
+  if (activeTab === 'looks' && tabDirty.looks) {
+    renderLooks();
+  } else if (activeTab === 'news' && tabDirty.news) {
+    renderNews();
+  } else if (activeTab === 'wiki' && tabDirty.wiki) {
+    renderWikiChips();
+    renderWiki();
+  } else if (activeTab === 'radar' && tabDirty.radar) {
+    renderRadar();
+  }
+}
+
+function invalidateFilteredTabs() {
+  tabDirty.looks = true;
+  tabDirty.news = true;
+  tabDirty.wiki = true;
+  renderActiveTabIfNeeded();
 }
 
 function switchTab(tab) {
@@ -273,7 +354,8 @@ function switchTab(tab) {
   ['looks', 'news', 'wiki', 'radar'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderActiveTabIfNeeded();
+  window.scrollTo(0, 0);
 }
 
 function resetAll() {
@@ -282,11 +364,11 @@ function resetAll() {
   searchQuery = '';
   document.getElementById('searchInput').value = '';
   document.getElementById('favOnlyBtn').classList.remove('btn-primary');
-  switchTab('looks');
   renderCatChips();
-  renderLooks();
-  renderNews();
-  renderWiki();
+  tabDirty.looks = true;
+  tabDirty.news = true;
+  tabDirty.wiki = true;
+  switchTab('looks');
   showToast('已重置到全部娃种');
 }
 
@@ -303,15 +385,26 @@ function toggleFavOnly() {
   favOnly = !favOnly;
   const btn = document.getElementById('favOnlyBtn');
   btn.classList.toggle('btn-primary', favOnly);
+  tabDirty.looks = true;
   switchTab('looks');
-  renderLooks();
 }
 
+// O(1) in-place DOM update so tapping ❤️ never rebuilds or flickers the entire photo wall
 function toggleFav(id, ev) {
   if (ev) ev.stopPropagation();
-  if (favs[id]) delete favs[id]; else favs[id] = true;
+  const nextFav = !favs[id];
+  if (nextFav) favs[id] = true; else delete favs[id];
   localStorage.setItem(FAV_KEY, JSON.stringify(favs));
-  renderLooks();
+
+  if (favOnly) {
+    renderLooks();
+    return;
+  }
+  const btn = ev && ev.currentTarget;
+  if (btn) {
+    btn.classList.toggle('on', nextFav);
+    btn.textContent = nextFav ? '❤️' : '🤍';
+  }
 }
 
 function toggleItemVisibility(id) {
@@ -329,14 +422,21 @@ function toggleItemVisibility(id) {
 function jumpSearch(keyword) {
   searchQuery = keyword.toLowerCase();
   document.getElementById('searchInput').value = keyword;
-  renderLooks();
-  renderNews();
-  renderWiki();
+  invalidateFilteredTabs();
   showToast(`已筛选「${keyword}」`);
 }
 
+/* ---------------- Render: Lookbook Photo Wall ---------------- */
+function updateHeaderAndTicker() {
+  document.getElementById('metaSub').textContent = `最近更新：${D.meta.lastUpdated} ｜ 小红书/Ins/X 图片灵感墙`;
+  const b = (D.dailyBriefings && D.dailyBriefings[currentBriefingIdx]) || (D.dailyBriefings && D.dailyBriefings[0]);
+  if (b) {
+    document.getElementById('tickerHeadline').textContent = `${b.date}｜${b.headline}`;
+  }
+}
+
 function renderCatChips() {
-  const all = [{ id: 'all', name: '全品类', color: '#2c2420' }, ...D.categories];
+  const all = [{ id: 'all', name: '全品类', color: '#2c2420' }, ...(D.categories || [])];
   document.getElementById('catChips').innerHTML = all.map(c => `
     <button class="chip ${activeCat === c.id ? 'active' : ''}" onclick="selectCat('${c.id}')">
       ${c.id !== 'all' ? `<span class="chip-dot" style="background:${c.color}"></span>` : ''}
@@ -351,20 +451,90 @@ function selectCat(id) {
   renderLooks();
 }
 
+function buildLookCardHtml(item, index) {
+  const cat = catMap[item.categoryId] || { short: '娃衣', color: '#d96b52' };
+  const vis = getEffectiveVisibility(item);
+  const isFav = !!favs[item.id];
+  const swatches = (item.palette || []).slice(0, 5).map(hex => `<span class="swatch" style="background:${esc(hex)}" title="${esc(hex)}"></span>`).join('');
+  // Top 4 above-the-fold cards fetch immediately with high priority; rest lazy-load cleanly
+  const imgLoadAttr = index < 4
+    ? 'fetchpriority="high" decoding="async"'
+    : 'loading="lazy" decoding="async"';
+  // Avoid running regex esc() on massive local data:image/... URLs
+  const safeImgSrc = (item.image && item.image.startsWith('data:image/')) ? item.image : esc(item.image);
+
+  return `
+    <article class="look-card" onclick="openLookDetail('${esc(item.id)}')">
+      <div class="look-img-wrap">
+        <img src="${safeImgSrc}" alt="${esc(item.title)}" width="600" height="800" ${imgLoadAttr} />
+        <div class="look-badges">
+          <span class="cat-pill" style="background:${cat.color}">${esc(cat.short)}</span>
+          <button class="fav-btn ${isFav ? 'on' : ''}" onclick="toggleFav('${esc(item.id)}', event)" title="收藏">${isFav ? '❤️' : '🤍'}</button>
+        </div>
+      </div>
+      <div class="look-body">
+        <div class="palette-row">${swatches}<span class="vis-tag ${vis === 'public' ? 'pub' : ''}">${vis === 'public' ? '可公开' : '仅自用'}</span></div>
+        <div class="look-title">${esc(item.title)}</div>
+        <div class="look-meta">
+          <span class="style-chip">${esc(item.style || '穿搭')}</span>
+          <span>${esc(item.sizeLabel || item.date || '')}</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function appendNextLookBatch() {
+  if (renderedLookCount >= filteredLooksList.length) return;
+  const grid = document.getElementById('lookGrid');
+  const slice = filteredLooksList.slice(renderedLookCount, renderedLookCount + LOOK_PAGE_SIZE);
+  const html = slice.map((item, idx) => buildLookCardHtml(item, renderedLookCount + idx)).join('');
+  if (renderedLookCount === 0) {
+    grid.innerHTML = html;
+  } else {
+    grid.insertAdjacentHTML('beforeend', html);
+  }
+  renderedLookCount += slice.length;
+
+  const sentinel = document.getElementById('lookMoreTrigger');
+  if (sentinel) {
+    const hasMore = renderedLookCount < filteredLooksList.length;
+    sentinel.classList.toggle('hidden', !hasMore);
+    sentinel.textContent = hasMore ? `继续下滑加载更多（${renderedLookCount}/${filteredLooksList.length}）` : '';
+  }
+}
+
+function ensureLookObserver() {
+  if (lookObserver || !('IntersectionObserver' in window)) return;
+  const sentinel = document.getElementById('lookMoreTrigger');
+  if (!sentinel) return;
+  lookObserver = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) {
+      appendNextLookBatch();
+    }
+  }, { rootMargin: '320px 0px' });
+  lookObserver.observe(sentinel);
+}
+
 function renderLooks() {
-  const list = getAllLooks().filter(item => {
+  tabDirty.looks = false;
+  filteredLooksList = getAllLooks().filter(item => {
     if (activeCat !== 'all' && item.categoryId !== activeCat) return false;
     if (favOnly && !favs[item.id]) return false;
     if (audienceMode && getEffectiveVisibility(item) !== 'public') return false;
     return matchesSearch(item);
   });
 
-  document.getElementById('lookCountLabel').textContent = `共 ${list.length} 套妆造灵感`;
+  document.getElementById('lookCountLabel').textContent = `共 ${filteredLooksList.length} 套妆造灵感`;
 
   const grid = document.getElementById('lookGrid');
-  if (!list.length) {
+  const sentinel = document.getElementById('lookMoreTrigger');
+
+  if (!filteredLooksList.length) {
+    renderedLookCount = 0;
+    if (sentinel) sentinel.classList.add('hidden');
     grid.innerHTML = `
-      <div class="empty-state" style="column-span:all;">
+      <div class="empty-state">
         <p style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;">当前筛选下还没有妆造图</p>
         <p style="font-size:12.5px;margin-bottom:14px;">去小红书 / Ins / X 逛到喜欢的图，点底部 ➕ 3 秒收进来吧</p>
         <button class="btn btn-primary" onclick="openAddLookModal()">➕ 立刻存一张美图</button>
@@ -374,31 +544,9 @@ function renderLooks() {
     return;
   }
 
-  grid.innerHTML = list.map(item => {
-    const cat = catMap[item.categoryId] || { short: '娃衣', color: '#d96b52' };
-    const vis = getEffectiveVisibility(item);
-    const isFav = !!favs[item.id];
-    const swatches = (item.palette || []).slice(0, 5).map(hex => `<span class="swatch" style="background:${esc(hex)}" title="${esc(hex)}"></span>`).join('');
-    return `
-      <article class="look-card" onclick="openLookDetail('${esc(item.id)}')">
-        <div class="look-img-wrap">
-          <img src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />
-          <div class="look-badges">
-            <span class="cat-pill" style="background:${cat.color}">${esc(cat.short)}</span>
-            <button class="fav-btn ${isFav ? 'on' : ''}" onclick="toggleFav('${esc(item.id)}', event)" title="收藏">${isFav ? '❤️' : '🤍'}</button>
-          </div>
-        </div>
-        <div class="look-body">
-          <div class="palette-row">${swatches}<span class="vis-tag ${vis === 'public' ? 'pub' : ''}">${vis === 'public' ? '可公开' : '仅自用'}</span></div>
-          <div class="look-title">${esc(item.title)}</div>
-          <div class="look-meta">
-            <span class="style-chip">${esc(item.style || '穿搭')}</span>
-            <span>${esc(item.sizeLabel || item.date || '')}</span>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+  renderedLookCount = 0;
+  appendNextLookBatch();
+  ensureLookObserver();
 }
 
 function openLookDetail(id) {
@@ -407,6 +555,7 @@ function openLookDetail(id) {
   const cat = catMap[item.categoryId] || { name: '娃衣', color: '#d96b52' };
   const vis = getEffectiveVisibility(item);
   const isLocal = localDbLooks.some(x => x.id === id);
+  const safeImgSrc = (item.image && item.image.startsWith('data:image/')) ? item.image : esc(item.image);
 
   const paletteHtml = (item.palette || []).map(hex => `
     <button class="palette-chip" onclick="copyText('${esc(hex)}', '✅ 色值 ${esc(hex)} 已复制')">
@@ -427,7 +576,7 @@ function openLookDetail(id) {
       <button class="close-btn" onclick="closeModal()">✕</button>
     </div>
 
-    <img class="detail-hero-img" src="${esc(item.image)}" alt="${esc(item.title)}" />
+    <img class="detail-hero-img" src="${safeImgSrc}" alt="${esc(item.title)}" decoding="async" />
 
     ${paletteHtml ? `
       <div>
@@ -462,13 +611,59 @@ function openLookDetail(id) {
 async function deleteLocalLook(id) {
   await dbDeleteLook(id);
   localDbLooks = await dbGetAllLooks();
+  invalidateLooksCache();
   closeModal();
   renderLooks();
   showToast('已从本机图库删除');
 }
 
-function openNewsImageModal(newsId) {   const b = D.dailyBriefings[currentBriefingIdx] || D.dailyBriefings[0];   const n = (b.hotNews || []).find(x => x.id === newsId);   if (!n) return;   const cat = catMap[n.categoryId] || { name: '全品类', color: '#d96b52' };   openModal(`     <div class="modal-head">       <div>         <span class="cat-pill" style="background:${cat.color};margin-bottom:6px;display:inline-block;">${esc(cat.name)}</span>         <h3>${esc(n.title)}</h3>       </div>       <button class="close-btn" onclick="closeModal()">✕</button>     </div>     ${n.image ? `<img class="detail-hero-img" src="${esc(n.image)}" alt="${esc(n.title)}" />` : ''}     ${n.imageCaption ? `<div style="font-size:12px;color:var(--muted);text-align:center;">${esc(n.imageCaption)}</div>` : ''}     <p style="font-size:13.5px;color:var(--text-2);">${esc(n.summary)}</p>     <div class="angle-box"><strong>✨ 妆造 & 趋势看点：</strong>${esc(n.outfitAngle)}</div>     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">       <button class="btn" onclick="closeModal()">关闭</button>       ${n.xhsQuery ? `<button class="btn btn-primary" onclick="copyText('${esc(n.xhsQuery)}', '✅ 已复制小红书搜词：${esc(n.xhsQuery)}')">📕 复制去小红书看实拍</button>` : ''}     </div>   `); }  function renderNews() {
+/* ---------------- Render: News & Portals ---------------- */
+let dateSelectInitialized = false;
+
+function initDateSelect() {
+  const sel = document.getElementById('dateSelect');
+  sel.innerHTML = (D.dailyBriefings || []).map((b, i) => `<option value="${i}" ${i === currentBriefingIdx ? 'selected' : ''}>日报：${b.date}</option>`).join('');
+  if (!dateSelectInitialized) {
+    dateSelectInitialized = true;
+    sel.addEventListener('change', e => {
+      currentBriefingIdx = Number(e.target.value);
+      updateHeaderAndTicker();
+      renderNews();
+    });
+  }
+}
+
+function openNewsImageModal(newsId) {
   const b = D.dailyBriefings[currentBriefingIdx] || D.dailyBriefings[0];
+  const n = (b.hotNews || []).find(x => x.id === newsId);
+  if (!n) return;
+  const cat = catMap[n.categoryId] || { name: '全品类', color: '#d96b52' };
+  openModal(`
+    <div class="modal-head">
+      <div>
+        <span class="cat-pill" style="background:${cat.color};margin-bottom:6px;display:inline-block;">${esc(cat.name)}</span>
+        <h3>${esc(n.title)}</h3>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    ${n.image ? `<img class="detail-hero-img" src="${esc(n.image)}" alt="${esc(n.title)}" decoding="async" />` : ''}
+    ${n.imageCaption ? `<div style="font-size:12px;color:var(--muted);text-align:center;">${esc(n.imageCaption)}</div>` : ''}
+    <p style="font-size:13.5px;color:var(--text-2);">${esc(n.summary)}</p>
+    <div class="angle-box"><strong>✨ 妆造 & 趋势看点：</strong>${esc(n.outfitAngle)}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+      <button class="btn" onclick="closeModal()">关闭</button>
+      ${n.xhsQuery ? `<button class="btn btn-primary" onclick="copyText('${esc(n.xhsQuery)}', '✅ 已复制小红书搜词：${esc(n.xhsQuery)}')">📕 复制去小红书看实拍</button>` : ''}
+    </div>
+  `);
+}
+
+let portalsRendered = false;
+
+function renderNews() {
+  tabDirty.news = false;
+  initDateSelect();
+  const b = D.dailyBriefings[currentBriefingIdx] || D.dailyBriefings[0];
+  if (!b) return;
   document.getElementById('tickerHeadline').textContent = `${b.date}｜${b.headline}`;
 
   const news = (b.hotNews || []).filter(matchesSearch);
@@ -494,7 +689,15 @@ function openNewsImageModal(newsId) {   const b = D.dailyBriefings[currentBriefi
     `;
     return `
       <article class="card">
-        ${n.image ? `<div class="news-card-inner"><div class="news-thumb-wrap" onclick="openNewsImageModal('${esc(n.id)}')" title="点击查看大图与详情"><img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy" /><span class="news-thumb-hint">🔍 看大图</span></div>${bodyHtml}</div>` : bodyHtml}
+        ${n.image ? `
+          <div class="news-card-inner">
+            <div class="news-thumb-wrap" onclick="openNewsImageModal('${esc(n.id)}')" title="点击查看大图与详情">
+              <img src="${esc(n.image)}" alt="${esc(n.title)}" loading="lazy" decoding="async" />
+              <span class="news-thumb-hint">🔍 看大图</span>
+            </div>
+            ${bodyHtml}
+          </div>
+        ` : bodyHtml}
       </article>
     `;
   }).join('') : `<div class="empty-state">当前搜索下暂无资讯匹配</div>`;
@@ -513,23 +716,27 @@ function openNewsImageModal(newsId) {   const b = D.dailyBriefings[currentBriefi
     `;
   }).join('');
 
-  document.getElementById('portalGrid').innerHTML = (D.portals || []).map(p => `
-    <div class="portal-card">
-      <div class="portal-head">
-        <span class="portal-badge" style="background:${p.badgeColor}">${esc(p.platform)}</span>
+  if (!portalsRendered) {
+    portalsRendered = true;
+    document.getElementById('portalGrid').innerHTML = (D.portals || []).map(p => `
+      <div class="portal-card">
+        <div class="portal-head">
+          <span class="portal-badge" style="background:${p.badgeColor}">${esc(p.platform)}</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);">${esc(p.desc)}</p>
+        <div class="portal-links">
+          ${p.items.map(it => `
+            <a class="portal-pill" href="${esc(it.url)}" target="_blank" rel="noopener" onclick="copyText('${esc(it.copy)}', '✅ 已顺手复制搜词：${esc(it.copy)}')">
+              ${esc(it.label)} ↗
+            </a>
+          `).join('')}
+        </div>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);">${esc(p.desc)}</p>
-      <div class="portal-links">
-        ${p.items.map(it => `
-          <a class="portal-pill" href="${esc(it.url)}" target="_blank" rel="noopener" onclick="copyText('${esc(it.copy)}', '✅ 已顺手复制搜词：${esc(it.copy)}')">
-            ${esc(it.label)} ↗
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  `).join('');
+    `).join('');
+  }
 }
 
+/* ---------------- Render: Knowledge Base ---------------- */
 function renderWikiChips() {
   const groups = [
     { id: 'all', name: '全部百科' },
@@ -544,6 +751,7 @@ function renderWikiChips() {
 }
 
 function renderWiki() {
+  tabDirty.wiki = false;
   const list = (D.knowledgeBase || []).filter(k => {
     if (activeWikiGroup !== 'all' && k.group !== activeWikiGroup) return false;
     return matchesSearch(k);
@@ -563,7 +771,9 @@ function renderWiki() {
   `).join('') : `<div class="empty-state">暂无匹配的百科词条</div>`;
 }
 
+/* ---------------- Render: Radar & Cloud Sync Settings ---------------- */
 function renderRadar() {
+  tabDirty.radar = false;
   const w = D.watchlist;
   const connected = !!(ghCfg.repo && ghCfg.token);
   document.getElementById('radarContainer').innerHTML = `
@@ -665,6 +875,7 @@ function exportLocalBackup() {
   showToast('✅ 已导出本机备份文件');
 }
 
+/* ---------------- Add Photo Modal (Core iPhone Flow) ---------------- */
 function openAddLookModal() {
   draftImageDataUrl = '';
   draftPalette = ['#d96b52', '#f5efe6', '#8c7d72', '#4f7f6b'];
@@ -681,7 +892,7 @@ function openAddLookModal() {
       <div id="uploadPreviewArea">
         <div style="font-size:28px;margin-bottom:6px;">🖼️</div>
         <div style="font-size:14px;font-weight:700;color:var(--text);">点此从 iPhone 相册选图 / 拍照</div>
-        <div style="font-size:12px;color:var(--muted);margin-top:3px;">自动压缩到 ~100KB 高清图，并自动提取 5 色杂志色卡</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">自动压缩到 ~60-90KB 高清图，并自动提取 5 色杂志色卡</div>
       </div>
     </label>
 
@@ -812,16 +1023,21 @@ async function submitNewLook(syncCloud) {
 
   await dbPutLook(item);
   localDbLooks = await dbGetAllLooks();
+  invalidateLooksCache();
 
   if (syncCloud) {
     const btn = document.getElementById('btnSaveCloud');
     if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在上传到 GitHub...'; }
     try {
       const cloudItem = await uploadLookToGitHub(item, draftImageDataUrl);
+      // Replace local Base64 copy with lightweight cloud URL entry once uploaded
+      await dbPutLook(cloudItem);
+      localDbLooks = await dbGetAllLooks();
       cloudUserLooks.unshift(cloudItem);
+      invalidateLooksCache();
       closeModal();
+      tabDirty.looks = true;
       switchTab('looks');
-      renderLooks();
       showToast('✅ 已同步到 GitHub 云端！约 30 秒后所有设备可见');
     } catch (e) {
       if (btn) { btn.disabled = false; btn.textContent = '☁️ 重试同步云端'; }
@@ -830,12 +1046,13 @@ async function submitNewLook(syncCloud) {
     }
   } else {
     closeModal();
+    tabDirty.looks = true;
     switchTab('looks');
-    renderLooks();
     showToast('✅ 美图已存入本机妆造墙！');
   }
 }
 
+/* ---------------- Modals: Cloud & iPhone Shortcuts Guide ---------------- */
 function openCloudModal() {
   const repoUrl = ghCfg.repo ? `https://github.com/${ghCfg.repo}` : 'https://github.com/new';
   openModal(`
@@ -862,7 +1079,7 @@ function openCloudModal() {
 function openShortcutGuide() {
   const addUrl = window.location.origin && window.location.origin !== 'null'
     ? `${window.location.origin}${window.location.pathname}#add`
-    : 'https://disaevr.github.io/doll-workbench/#add';
+    : 'https://你的用户名.github.io/doll-workbench/#add';
   openModal(`
     <div class="modal-head">
       <h3>📱 iPhone 3 秒收小红书 / Ins / X 美图攻略</h3>
@@ -880,9 +1097,11 @@ function openShortcutGuide() {
       <input type="text" readonly value="${esc(addUrl)}" style="flex:1;font-size:12px;" />
       <button class="btn btn-primary btn-xs" onclick="copyText('${esc(addUrl)}', '✅ 快捷指令直达 URL 已复制！')">📋 复制地址</button>
     </div>
+    <p style="font-size:12px;color:var(--muted);">💡 进阶全自动上传快捷指令（不打开网页直接后台 PUT 图片到 GitHub）详见项目文件夹内的 <code>CLOUD_SETUP_GUIDE.md</code>。</p>
   `);
 }
 
+/* ---------------- Modal Helpers ---------------- */
 function openModal(html) {
   document.getElementById('modalSheet').innerHTML = '<div class="modal-grab"></div>' + html;
   document.getElementById('modalMask').classList.remove('hidden');
@@ -891,50 +1110,121 @@ function openModal(html) {
 function closeModal() {
   document.getElementById('modalMask').classList.add('hidden');
   document.body.style.overflow = '';
-  if (window.location.hash === '#add') history.replaceState(null, '', window.location.pathname + window.location.search);
+  if (window.location.hash === '#add') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
 }
 
-async function init() {
-  document.getElementById('metaSub').textContent = `最近更新：${D.meta.lastUpdated} ｜ 小红书/Ins/X 图片灵感墙`;
+/* ---------------- Background Stale-While-Revalidate Data Check ---------------- */
+function getBeijingDateHour() {
+  const bj = new Date(Date.now() + 8 * 3600 * 1000);
+  const dateStr = bj.toISOString().slice(0, 10);
+  const hour = bj.getUTCHours();
+  const min = bj.getUTCMinutes();
+  return { dateStr, afterMorningRun: hour > 8 || (hour === 8 && min >= 5) };
+}
 
-  localDbLooks = await dbGetAllLooks();
+async function checkFreshCloudDataInBackground() {
+  if (!location.protocol.startsWith('http')) return;
+  const { dateStr, afterMorningRun } = getBeijingDateHour();
+  const curUpdated = (D.meta && D.meta.lastUpdated) || '';
+  // If cached data.js is already today's update (or today's 08:05 run hasn't happened yet), skip extra network fetch!
+  if (curUpdated.startsWith(dateStr) || !afterMorningRun) return;
+  // Throttle background check to once per 15 minutes per session
+  const lastCheck = Number(sessionStorage.getItem(DATA_CHECK_KEY) || 0);
+  if (Date.now() - lastCheck < 15 * 60 * 1000) return;
+  sessionStorage.setItem(DATA_CHECK_KEY, String(Date.now()));
 
-  if (location.protocol.startsWith('http')) {
-    try {
-      const res = await fetch(`./user_looks.json?v=${Date.now()}`);
-      if (res.ok) {
-        const arr = await res.json();
-        if (Array.isArray(arr)) cloudUserLooks = arr;
-      }
-    } catch (e) {}
-  }
+  try {
+    const res = await fetch(`./data.js?t=${Math.floor(Date.now() / 600000)}`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const jsText = await res.text();
+    const sandbox = {};
+    (new Function('window', jsText))(sandbox);
+    const nextD = sandbox.DOLL_WORKBENCH_DATA;
+    if (nextD && nextD.meta && nextD.meta.lastUpdated !== curUpdated) {
+      window.DOLL_WORKBENCH_DATA = nextD;
+      D = nextD;
+      catMap = Object.fromEntries((D.categories || []).map(c => [c.id, c]));
+      invalidateLooksCache();
+      portalsRendered = false;
+      updateHeaderAndTicker();
+      renderCatChips();
+      tabDirty.looks = true;
+      tabDirty.news = true;
+      tabDirty.wiki = true;
+      tabDirty.radar = true;
+      renderActiveTabIfNeeded();
+      showToast('✨ 已自动同步今日最新巡航数据');
+    }
+  } catch (e) {}
+}
 
-  const sel = document.getElementById('dateSelect');
-  sel.innerHTML = D.dailyBriefings.map((b, i) => `<option value="${i}">日报：${b.date}</option>`).join('');
-  sel.addEventListener('change', e => { currentBriefingIdx = Number(e.target.value); renderNews(); });
+/* ---------------- Non-Blocking Instant Init ---------------- */
+function init() {
+  // 1. Synchronous 0ms First Paint: render visible Lookbook Wall immediately!
+  updateHeaderAndTicker();
+  renderCatChips();
+  renderLooks();
 
-  document.getElementById('searchInput').addEventListener('input', e => {
-    searchQuery = e.target.value.trim().toLowerCase();
-    renderLooks();
-    renderNews();
-    renderWiki();
+  // 2. Debounced + IME-safe search input listener
+  const searchEl = document.getElementById('searchInput');
+  let isComposing = false;
+  let searchTimer = null;
+  const triggerSearch = () => {
+    const next = searchEl.value.trim().toLowerCase();
+    if (next === searchQuery) return;
+    searchQuery = next;
+    invalidateFilteredTabs();
+  };
+  searchEl.addEventListener('compositionstart', () => { isComposing = true; });
+  searchEl.addEventListener('compositionend', () => {
+    isComposing = false;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(triggerSearch, 80);
+  });
+  searchEl.addEventListener('input', () => {
+    if (isComposing) return;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(triggerSearch, 160);
   });
 
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  renderCatChips();
-  renderLooks();
-  renderNews();
-  renderWikiChips();
-  renderWiki();
-  renderRadar();
-
-  window.addEventListener('hashchange', () => { if (window.location.hash === '#add') openAddLookModal(); });
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#add') openAddLookModal();
+  });
   if (window.location.hash === '#add') {
     openAddLookModal();
   }
+
+  // 3. Background async load of IndexedDB + user_looks.json (only re-renders if non-empty!)
+  Promise.all([
+    dbGetAllLooks(),
+    location.protocol.startsWith('http')
+      ? fetch('./user_looks.json').then(r => (r.ok ? r.json() : [])).catch(() => [])
+      : Promise.resolve([])
+  ]).then(([dbItems, cloudItems]) => {
+    let changed = false;
+    if (Array.isArray(dbItems) && dbItems.length > 0) {
+      localDbLooks = dbItems;
+      changed = true;
+    }
+    if (Array.isArray(cloudItems) && cloudItems.length > 0) {
+      cloudUserLooks = cloudItems;
+      changed = true;
+    }
+    if (changed) {
+      invalidateLooksCache();
+      tabDirty.looks = true;
+      if (activeTab === 'looks') renderLooks();
+    }
+  });
+
+  // 4. Idle check for daily 08:00 data update if cached data.js is from yesterday
+  setTimeout(checkFreshCloudDataInBackground, 1200);
 }
 
 init();
