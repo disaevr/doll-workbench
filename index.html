@@ -12,7 +12,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="娃衣工作台" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20270102p1" />
+  <script src="./data.js" defer></script>
+  <script src="./app.js?v=20270102p1" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -62,6 +64,7 @@
       </div>
 
       <div class="look-grid" id="lookGrid"></div>
+      <div id="lookMoreTrigger" class="load-more-sentinel hidden"></div>
     </section>
 
     <!-- TAB 2: DAILY NEWS & PORTALS -->
@@ -125,19 +128,5 @@
   </div>
 
   <div class="toast" id="toast">已复制</div>
-
-  <script>
-    (function () {
-      var v = Date.now();
-      var dataScript = document.createElement('script');
-      dataScript.src = './data.js?v=' + v;
-      dataScript.onload = function () {
-        var appScript = document.createElement('script');
-        appScript.src = './app.js?v=' + v;
-        document.body.appendChild(appScript);
-      };
-      document.body.appendChild(dataScript);
-    })();
-  </script>
 </body>
 </html>
